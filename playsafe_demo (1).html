@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYSAFE — Rugby Injury Management</title>
+<style>
+:root{--pink:#f45d85;--pink2:#ff8ba8;--pale:#fff0f4;--ink:#20212a;--muted:#777986;--line:#f3c8d4;--green:#55b99a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fa,#f8f7fb);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;padding:24px}
+.app-shell{width:min(100%,390px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.brand{width:100%;display:flex;align-items:center;gap:10px;padding:0 8px}.logo{width:32px;height:32px;position:relative}.logo:before,.logo:after{content:"";position:absolute;background:var(--pink);border-radius:100% 100% 100% 15%;transform:rotate(-35deg)}.logo:before{width:13px;height:23px;left:4px;top:4px}.logo:after{width:10px;height:15px;right:1px;top:1px;background:#ff9db5}
+.brand strong{font-size:19px;letter-spacing:-.6px}.brand small{display:block;font-size:10px;color:#6f707c;margin-top:2px;letter-spacing:.2px}
+.phone{width:100%;background:#fff;border:8px solid #262832;border-radius:36px;box-shadow:0 22px 60px #d9c4cc75;overflow:hidden;min-height:720px;position:relative}
+.status{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:10px;font-weight:700;background:#fff}
+.appbar{height:45px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f6edf0;font-size:12px;font-weight:800}.appbar .mini-logo{color:var(--pink);font-size:11px;letter-spacing:1px}.appbar button{border:0;background:none;font-size:17px;color:#555}
+.screen{display:none;padding:18px 17px 82px;min-height:635px;background:#fff}.screen.active{display:block}
+h1{font-size:21px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.6px}h2{font-size:15px;margin:0 0 10px}h3{font-size:12px;margin:0 0 7px}p{font-size:11px;color:var(--muted);line-height:1.5;margin:5px 0 12px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--pink);text-transform:uppercase;margin-bottom:7px}
+.card{border:1px solid #f2d7df;border-radius:15px;padding:13px;margin:10px 0;background:#fff}.soft{background:var(--pale);border-color:#ffe1e9}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.muted{color:var(--muted)}.tiny{font-size:9px}.pill{font-size:9px;padding:5px 9px;border-radius:20px;background:#ffe5ec;color:#d83f6b;font-weight:800}.btn{width:100%;border:0;border-radius:12px;padding:12px 14px;background:var(--pink);color:white;font-weight:800;font-size:12px;cursor:pointer;margin-top:10px;box-shadow:0 5px 12px #f45d8528}.btn.secondary{background:#fff;color:var(--pink);border:1px solid var(--line);box-shadow:none}.btn.small{width:auto;padding:8px 11px;margin:0;font-size:10px}.field{width:100%;border:1px solid #eadce1;border-radius:10px;padding:11px;font-size:12px;margin:6px 0;background:#fff;color:var(--ink)}.choices{display:grid;gap:8px;margin:12px 0}.choice{border:1px solid #f0dce2;border-radius:10px;padding:10px;font-size:11px;display:flex;gap:8px;align-items:center;cursor:pointer}.choice:has(input:checked){background:#fff0f4;border-color:var(--pink)}input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
+.progress{height:6px;border-radius:10px;background:#f6e6eb;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--pink);border-radius:10px}
+.body-illustration{height:145px;background:#fff5f7;border-radius:13px;display:flex;align-items:center;justify-content:center;margin:12px 0;position:relative;overflow:hidden}.body-illustration svg{height:130px}.body-illustration .dot{position:absolute;width:13px;height:13px;border:3px solid #f45d85;background:#fff;border-radius:50%;top:50px;left:55%}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{border:1px solid #f1d6df;border-radius:13px;padding:13px 10px;min-height:83px;cursor:pointer;background:white;text-align:left}.tile .emoji{font-size:19px;display:block;margin-bottom:8px}.tile strong{font-size:11px}.tile small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f4e6eb;display:flex;justify-content:space-around;padding:10px 5px 14px}.tabbar button{border:0;background:none;color:#a1a0a8;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.tabbar button span{font-size:17px}.tabbar button.active{color:var(--pink);font-weight:800}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;border-radius:12px;background:#fff2f5}.stat b{font-size:20px;display:block}.stat span{font-size:9px;color:var(--muted)}
+.chart{height:145px;width:100%;margin:8px 0}.chart svg{width:100%;height:100%}.listrow{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f5e9ed;font-size:10px}.listrow:last-child{border-bottom:0}.checkcircle{width:22px;height:22px;border-radius:50%;background:#ffe4ec;color:var(--pink);display:grid;place-items:center;font-weight:800}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:9px}.calendar span{padding:7px 0;border-radius:7px}.calendar .head{color:#999;font-weight:700}.calendar .selected{background:var(--pink);color:#fff}.calendar .marked{background:#ffe5ed;color:#d84a73;font-weight:800}
+.chat{background:#fff5f8;border-radius:12px;padding:10px;font-size:10px;margin:8px 0;max-width:88%}.chat.me{background:#f45d85;color:#fff;margin-left:auto}
+.navback{border:0;background:none;color:var(--pink);font-size:11px;font-weight:800;padding:0;margin-bottom:12px;cursor:pointer}
+.notice{background:#fff8e8;border-radius:10px;padding:10px;font-size:10px;color:#8b6b28;line-height:1.4}
+@media(max-width:450px){body{padding:0;background:#fff}.app-shell{width:100%;gap:0}.brand{padding:10px 15px}.phone{border:0;border-radius:0;min-height:calc(100vh - 52px);box-shadow:none}.screen{min-height:calc(100vh - 121px)}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="brand"><div class="logo"></div><div><strong>PLAYSAFE</strong><small>Breast Injury Management for Rugby Players</small></div></header>
+  <main class="phone">
+    <div class="status"><span>9:41</span><span>●●●  ▰</span></div>
+    <div class="appbar"><span class="mini-logo">● PLAYSAFE</span><span id="topRight">♡</span></div>
+
+    <section class="screen active" id="onboarding">
+      <div class="eyebrow">Welcome to playsafe</div><h1>Breast Injury<br>Survey</h1><p>Help us understand your symptoms and create a safer recovery plan.</p>
+      <div class="body-illustration"><svg viewBox="0 0 160 140" fill="none"><path d="M55 15 Q80 30 105 15 L120 38 Q132 55 130 82 L111 89 L105 130 L55 130 L49 89 L30 82 Q28 55 40 38Z" fill="#f5d9d8" stroke="#d9a9aa" stroke-width="2"/><path d="M55 15 Q80 35 105 15" stroke="#c98f94" stroke-width="3"/><path d="M51 56 Q62 43 75 54 Q80 62 70 70 Q58 75 51 64Z" fill="#e8b5b8"/><path d="M109 56 Q98 43 85 54 Q80 62 90 70 Q102 75 109 64Z" fill="#e8b5b8"/><path d="M80 36 V125" stroke="#d9a9aa" stroke-dasharray="3 4"/></svg><span class="dot"></span></div>
+      <div class="card"><h3>Quick check-in</h3><div class="listrow">☑ Symptom check</div><div class="listrow">☑ Injury history</div><div class="listrow">☑ Training context</div><div class="listrow">☑ Risk factors</div></div>
+      <button class="btn" onclick="go('survey')">Start Survey →</button>
+      <p class="tiny" style="text-align:center">Your responses help personalize the information shown.</p>
+    </section>
+
+    <section class="screen" id="survey">
+      <button class="navback" onclick="go('onboarding')">← Back</button><div class="eyebrow">Step 1 of 3</div><h1>How are you feeling?</h1><p>Select any symptoms you have experienced recently.</p>
+      <div class="progress"><span style="width:33%"></span></div>
+      <div class="choices"><label class="choice"><input type="checkbox" name="symptom" value="Pain or tenderness"> Pain or tenderness</label><label class="choice"><input type="checkbox" name="symptom" value="Bruising or swelling"> Bruising or swelling</label><label class="choice"><input type="checkbox" name="symptom" value="Discomfort during training"> Discomfort during training</label><label class="choice"><input type="checkbox" name="symptom" value="No symptoms"> No symptoms</label></div>
+      <h3>Pain level (0–10)</h3><div class="row between"><span class="tiny muted">No pain</span><strong id="painValue" style="color:var(--pink)">3 / 10</strong><span class="tiny muted">Severe</span></div><input class="field" type="range" min="0" max="10" value="3" oninput="painValue.textContent=this.value+' / 10'" style="padding:0">
+      <button class="btn" onclick="go('survey2')">Next →</button>
+    </section>
+
+    <section class="screen" id="survey2">
+      <button class="navback" onclick="go('survey')">← Back</button><div class="eyebrow">Step 2 of 3</div><h1>Injury & training</h1><p>A little context helps us tailor your guidance.</p><div class="progress"><span style="width:66%"></span></div>
+      <h3>Have you experienced a breast injury before?</h3><div class="choices"><label class="choice"><input type="radio" name="history" value="Yes"> Yes</label><label class="choice"><input type="radio" name="history" value="No"> No</label><label class="choice"><input type="radio" name="history" value="Not sure"> Not sure</label></div>
+      <h3>Weekly training frequency</h3><select class="field" id="training"><option>1–2 sessions</option><option selected>3–4 sessions</option><option>5+ sessions</option></select>
+      <h3>Protective gear</h3><div class="choices"><label class="choice"><input type="radio" name="gear" value="Usually"> I usually wear protective gear</label><label class="choice"><input type="radio" name="gear" value="Sometimes"> Sometimes</label><label class="choice"><input type="radio" name="gear" value="Never"> Never</label></div>
+      <button class="btn" onclick="go('survey3')">Next →</button>
+    </section>
+
+    <section class="screen" id="survey3">
+      <button class="navback" onclick="go('survey2')">← Back</button><div class="eyebrow">Step 3 of 3</div><h1>Your personal guidance</h1><p>Choose what you would like to learn more about.</p><div class="progress"><span style="width:100%"></span></div>
+      <div class="choices"><label class="choice"><input type="checkbox" checked> Injury information</label><label class="choice"><input type="checkbox" checked> Prevention tips</label><label class="choice"><input type="checkbox"> Recommended protective gear</label><label class="choice"><input type="checkbox"> When to seek care</label></div>
+      <div class="notice">This demo provides general educational information, not a medical diagnosis. For persistent or severe pain, consult a qualified healthcare professional.</div>
+      <button class="btn" onclick="finishSurvey()">See My Results →</button>
+    </section>
+
+    <section class="screen" id="results">
+      <div class="eyebrow">Personalized information</div><h1>Your results & guidance</h1><p>Based on your survey responses.</p>
+      <div class="card soft"><div class="row between"><h3>Symptom check</h3><span class="pill">Your summary</span></div><p id="resultSummary">You reported mild discomfort.</p><div class="progress"><span id="resultBar" style="width:30%"></span></div><div class="row between tiny"><span>Reported pain</span><strong id="resultPain">3 / 10</strong></div></div>
+      <div class="card"><h3>Recommended next steps</h3><div class="listrow"><span class="checkcircle">1</span><span>Review breast injury information</span></div><div class="listrow"><span class="checkcircle">2</span><span>Check protective gear fit</span></div><div class="listrow"><span class="checkcircle">3</span><span>Record symptoms after training</span></div></div>
+      <button class="btn" onclick="go('home')">Continue to Home →</button>
+    </section>
+
+    <section class="screen" id="home">
+      <div class="row between"><div><div class="eyebrow">Player dashboard</div><h1>Good day, Player!</h1></div><span class="pill">● Active</span></div>
+      <p>Your recovery journey, all in one place.</p>
+      <div class="row" style="background:#fff0f4;border-radius:12px;padding:10px;margin:12px 0"><button class="btn small" id="playerMode" onclick="setMode('Player')">Player</button><button class="btn small secondary" id="coachMode" onclick="setMode('Coach')">Coach</button><span class="tiny muted" id="modeLabel">Player view</span></div>
+      <div class="card"><div class="row between"><h3>Today's check-in</h3><span class="pill">1 min</span></div><p>How is your pain level today?</p><div class="row between"><strong id="homePain">3 / 10</strong><button class="btn small secondary" onclick="go('record')">Record pain</button></div></div>
+      <div class="tiles">
+        <button class="tile" onclick="go('record')"><span class="emoji">🩹</span><strong>Injury Record</strong><small>Log symptoms & pain</small></button>
+        <button class="tile" onclick="go('calendar')"><span class="emoji">🗓️</span><strong>Calendar</strong><small>View injury history</small></button>
+        <button class="tile" onclick="go('goals')"><span class="emoji">🎯</span><strong>My Goals</strong><small>Track recovery goals</small></button>
+        <button class="tile" onclick="go('messages')"><span class="emoji">💬</span><strong>Messages</strong><small>Talk with your coach</small></button>
+        <button class="tile" onclick="go('learn')"><span class="emoji">📖</span><strong>Learn</strong><small>Prevention information</small></button>
+        <button class="tile" onclick="go('progress')"><span class="emoji">📈</span><strong>Progress</strong><small>See your recovery</small></button>
+      </div>
+      <div class="card"><div class="row between"><h3>Goal progress</h3><strong style="color:var(--pink)">80%</strong></div><div class="progress"><span style="width:80%"></span></div><p>Keep recording your symptoms to see your trend.</p></div>
+      <button class="btn" onclick="go('review')">Review & Next Steps →</button>
+    </section>
+
+    <section class="screen" id="record">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Injury record</div><h1>Log your symptoms</h1><p>Keep a simple record of how you feel.</p>
+      <div class="body-illustration"><svg viewBox="0 0 160 140" fill="none"><path d="M55 15 Q80 30 105 15 L120 38 Q132 55 130 82 L111 89 L105 130 L55 130 L49 89 L30 82 Q28 55 40 38Z" fill="#f5d9d8" stroke="#d9a9aa" stroke-width="2"/><path d="M51 56 Q62 43 75 54 Q80 62 70 70 Q58 75 51 64Z" fill="#e8b5b8"/><path d="M109 56 Q98 43 85 54 Q80 62 90 70 Q102 75 109 64Z" fill="#e8b5b8"/></svg><span class="dot"></span></div>
+      <label class="tiny muted">Pain level</label><input class="field" id="recordPain" type="range" min="0" max="10" value="3" oninput="recordPainLabel.textContent=this.value+'/10'" style="padding:0"><div class="row between tiny"><span>No pain</span><strong id="recordPainLabel">3/10</strong><span>Severe</span></div>
+      <label class="tiny muted">Body area / symptoms</label><select class="field" id="recordArea"><option>Chest / breast area</option><option>Left side</option><option>Right side</option><option>Other</option></select><textarea class="field" id="recordNote" rows="3" placeholder="Add a note (optional)"></textarea>
+      <button class="btn" onclick="saveRecord()">Save Record</button><div id="recordSaved" class="notice" style="display:none;margin-top:10px">Record saved to this demo.</div>
+    </section>
+
+    <section class="screen" id="calendar">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Calendar & progress</div><h1>November 2026</h1><p>Tap a date to view your check-in.</p><div class="card"><div class="calendar" id="calendarGrid"></div></div><div class="card"><h3>Selected day</h3><p id="selectedDay">Nov 27 — No record yet</p><button class="btn small secondary" onclick="go('record')">Add Record</button></div>
+    </section>
+
+    <section class="screen" id="goals">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Goal management</div><h1>My recovery goals</h1><p>Set small, realistic goals and track completion.</p>
+      <div class="card"><div class="row between"><h3>Reduce pain</h3><input type="checkbox" checked onchange="updateGoal(this)"></div><p>Track pain level after training</p><div class="progress"><span style="width:80%" id="goal1"></span></div><div class="tiny muted">80% complete</div></div>
+      <div class="card"><div class="row between"><h3>Return to training</h3><input type="checkbox" onchange="updateGoal(this)"></div><p>Follow a gradual return plan with your coach</p><div class="progress"><span style="width:60%" id="goal2"></span></div><div class="tiny muted">60% complete</div></div>
+      <div class="card"><div class="row between"><h3>Full game return</h3><input type="checkbox" onchange="updateGoal(this)"></div><p>Review readiness with a qualified professional</p><div class="progress"><span style="width:20%" id="goal3"></span></div><div class="tiny muted">20% complete</div></div>
+      <input class="field" id="newGoal" placeholder="Add a personal goal"><button class="btn secondary" onclick="addGoal()">+ Add Goal</button>
+    </section>
+
+    <section class="screen" id="messages">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Messages (1:1)</div><h1>Coach chat</h1><p>Share updates and ask questions.</p><div class="card"><div class="row"><span class="checkcircle">C</span><div><strong style="font-size:11px">Coach Alex</strong><div class="tiny muted">Online recently</div></div></div><div id="chatMessages"><div class="chat">How are you feeling today?</div><div class="chat me">My pain is around 3 out of 10.</div><div class="chat">Thanks for the update. Keep monitoring it.</div></div><div class="row"><input class="field" id="chatInput" placeholder="Write a message..." style="margin:0"><button class="btn small" onclick="sendChat()">Send</button></div></div>
+    </section>
+
+    <section class="screen" id="learn">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Learn & resources</div><h1>Breast injury basics</h1><p>Simple information to support awareness and prevention.</p>
+      <div class="card"><h3>Why protection matters</h3><p>Contact sports can cause bruising, tenderness, and other breast injuries. Appropriate protective equipment may help reduce impact.</p></div>
+      <div class="card"><h3>Prevention tips</h3><div class="listrow">✓ Choose a well-fitted sports bra or protective gear</div><div class="listrow">✓ Check equipment before training</div><div class="listrow">✓ Report persistent discomfort</div><div class="listrow">✓ Seek professional advice when needed</div></div>
+      <div class="notice">Educational demo content. Follow your team's medical guidance and consult a healthcare professional for symptoms.</div>
+    </section>
+
+    <section class="screen" id="progress">
+      <button class="navback" onclick="go('home')">← Home</button><div class="eyebrow">Progress tracking</div><h1>Your recovery trend</h1><p>Track pain level and goal progress over time.</p>
+      <div class="statgrid"><div class="stat"><b id="progressPain">3/10</b><span>Latest pain level</span></div><div class="stat"><b>80%</b><span>Goal progress</span></div></div>
+      <div class="card"><div class="row between"><h3>Pain level over time</h3><span class="pill">Demo data</span></div><div class="chart"><svg viewBox="0 0 300 140" preserveAspectRatio="none"><path d="M20 15V120H285" stroke="#eadde2" fill="none"/><path d="M20 40H285 M20 80H285" stroke="#f4e9ed" stroke-dasharray="3 4"/><polyline points="20,80 75,35 130,60 185,90 240,65 285,78" fill="none" stroke="#f45d85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f45d85"><circle cx="20" cy="80" r="4"/><circle cx="75" cy="35" r="4"/><circle cx="130" cy="60" r="4"/><circle cx="185" cy="90" r="4"/><circle cx="240" cy="65" r="4"/><circle cx="285" cy="78" r="4"/></g><g fill="#999" font-size="9"><text x="15" y="135">Nov 1</text><text x="120" y="135">Nov 15</text><text x="250" y="135">Nov 27</text></g></svg></div></div>
+      <div class="card"><h3>Recovery overview</h3><div class="listrow"><span>Goal progress</span><strong style="margin-left:auto">80%</strong></div><div class="listrow"><span>Training load</span><strong style="margin-left:auto">60%</strong></div><div class="listrow"><span>Game return</span><strong style="margin-left:auto">20%</strong></div></div>
+    </section>
+
+    <section class="screen" id="review">
+      <div class="eyebrow">Review & next steps</div><div style="text-align:center;padding:15px 0"><div style="font-size:52px;color:var(--pink)">✓</div><h1>Keep Going!</h1><p>Your recovery is on track.</p></div>
+      <div class="card"><h3>Recovery summary</h3><div class="listrow">Pain level <strong style="margin-left:auto" id="reviewPain">3 / 10</strong></div><div class="listrow">Goal progress <strong style="margin-left:auto">80%</strong></div><div class="listrow">Records logged <strong style="margin-left:auto" id="recordCount">1</strong></div></div>
+      <div class="card"><h3>Recommended next steps</h3><button class="btn secondary" onclick="go('goals')">🎯 Update Goal</button><button class="btn secondary" onclick="go('record')">📝 Adjust Plan / Record</button><button class="btn secondary" onclick="go('messages')">💬 Consult Coach</button></div>
+      <button class="btn" onclick="go('home')">Back to Home</button>
+    </section>
+
+    <nav class="tabbar" id="tabbar" style="display:none"><button class="active" onclick="go('home',this)"><span>⌂</span>Home</button><button onclick="go('calendar',this)"><span>▦</span>Calendar</button><button onclick="go('progress',this)"><span>⌁</span>Progress</button><button onclick="go('review',this)"><span>✓</span>Review</button></nav>
+  </main>
+</div>
+<script>
+let current='onboarding', records=0, pain=3, mode='Player';
+function go(id,tab){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');current=id;document.getElementById('tabbar').style.display=['home','record','calendar','goals','messages','learn','progress','review'].includes(id)?'flex':'none';document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('active'));if(tab)tab.classList.add('active');if(id==='review')updateReview();if(id==='calendar')buildCalendar();}
+function finishSurvey(){let checked=[...document.querySelectorAll('input[name="symptom"]:checked')].map(x=>x.value);pain=Number(document.querySelector('input[type="range"]').value);document.getElementById('resultPain').textContent=pain+' / 10';document.getElementById('resultBar').style.width=(pain*10)+'%';document.getElementById('resultSummary').textContent=checked.length?checked.join(', '):'No symptoms selected';document.getElementById('homePain').textContent=pain+' / 10';go('results');}
+function setMode(m){mode=m;modeLabel.textContent=m+' view';playerMode.className='btn small '+(m==='Player'?'':'secondary');coachMode.className='btn small '+(m==='Coach'?'':'secondary');}
+function saveRecord(){pain=Number(recordPain.value);records++;homePain.textContent=pain+' / 10';progressPain.textContent=pain+'/10';recordSaved.style.display='block';recordSaved.textContent='Saved! Pain level: '+pain+'/10 · '+recordArea.value;updateReview();}
+function updateReview(){reviewPain.textContent=pain+' / 10';recordCount.textContent=Math.max(records,1);}
+function buildCalendar(){let grid=document.getElementById('calendarGrid');grid.innerHTML='';['M','T','W','T','F','S','S'].forEach(d=>{let s=document.createElement('span');s.className='head';s.textContent=d;grid.appendChild(s)});for(let i=1;i<=30;i++){let s=document.createElement('span');s.textContent=i;if(i===27)s.className='selected';else if([4,10,18,23].includes(i))s.className='marked';s.onclick=()=>{document.querySelectorAll('.calendar span').forEach(x=>x.classList.remove('selected'));s.classList.add('selected');selectedDay.textContent='Nov '+i+' — '+([4,10,18,23,27].includes(i)?'Check-in recorded':'No record yet')};grid.appendChild(s)}}
+function updateGoal(box){let p=box.parentElement.parentElement.querySelector('.progress span');p.style.width=box.checked?'100%':'25%';box.parentElement.parentElement.querySelector('.tiny.muted').textContent=box.checked?'Completed':'In progress';}
+function addGoal(){let val=newGoal.value.trim();if(!val)return;let card=document.createElement('div');card.className='card';card.innerHTML='<div class="row between"><h3></h3><input type="checkbox" onchange="updateGoal(this)"></div><p>Personal recovery goal</p><div class="progress"><span style="width:0%"></span></div><div class="tiny muted">Not started</div>';card.querySelector('h3').textContent=val;document.getElementById('goals').insertBefore(card,document.getElementById('newGoal'));newGoal.value='';}
+function sendChat(){let input=document.getElementById('chatInput');if(!input.value.trim())return;let div=document.createElement('div');div.className='chat me';div.textContent=input.value;chatMessages.appendChild(div);input.value='';chatMessages.scrollTop=chatMessages.scrollHeight;}
+buildCalendar();
+</script>
+</body>
+</html>
